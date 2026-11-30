@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Afrifoot — African Football Talent</title>
+  <meta name="description" content="Discover African football talent, player profiles, statistics, matches, and achievements.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=display" rel="stylesheet">
+  <link rel="stylesheet" href="web_ui/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Afrifoot home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 2 4.7 8.5v15L16 30l11.3-6.5v-15L16 2Zm0 4.1 7.3 4.2v8.3L16 22.8l-7.3-4.2v-8.3L16 6.1Z"/><circle cx="16" cy="16" r="4.8"/></svg>
+      </span>
+      <span>Afrifoot</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <button class="nav-link active" data-view="discover">Discover</button>
+      <button class="nav-link" data-view="players">Players</button>
+      <button class="nav-link" data-view="leagues">Leagues</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.64 5.64l1.42 1.42M16.94 16.94l1.42 1.42M18.36 5.64l-1.42 1.42M7.06 16.94l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>
+      </button>
+      <button class="submit-button" id="openSubmit">Submit stats</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">THE AFRICAN FOOTBALL INDEX</span>
+        <h1>Discover the next<br><em>great African talent</em></h1>
+        <p>Explore emerging players, verified performance records, and the stories shaping African football.</p>
+        <div class="search-shell">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          <input id="searchInput" type="search" placeholder="Search African players by name" aria-label="Search African players">
+          <button id="clearSearch" aria-label="Clear search">×</button>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="Platform statistics">
+        <div><strong id="playerCount">0</strong><span>Players</span></div>
+        <div><strong>24</strong><span>Countries</span></div>
+        <div><strong>8</strong><span>Leagues</span></div>
+      </div>
+    </section>
+
+    <section class="content" id="playersSection">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow dark">PLAYER DIRECTORY</span>
+          <h2>Explore talent</h2>
+        </div>
+        <div class="directory-tools">
+          <div class="filter-pills" id="filterPills" aria-label="Filter by position">
+            <button class="filter-pill active" data-position="All">All</button>
+            <button class="filter-pill" data-position="Forward">Forwards</button>
+            <button class="filter-pill" data-position="Midfielder">Midfielders</button>
+            <button class="filter-pill" data-position="Defender">Defenders</button>
+            <button class="filter-pill" data-position="Goalkeeper">Goalkeepers</button>
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="Sort players">
+            <option value="featured">Featured</option>
+            <option value="name">Name A–Z</option>
+            <option value="rating">Highest rating</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-line" id="resultsLine">Search by name to find African players</div>
+      <div class="player-grid" id="playerGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">⌕</div>
+        <h3>Search for players</h3>
+        <p>Search an African player’s name to load live profile information.</p>
+        <button id="resetSearch" class="primary-button">Reset search</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="profile-drawer" id="profileDrawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <section class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="profileName">
+      <button class="drawer-close" id="closeDrawer" aria-label="Close player profile">×</button>
+      <div id="profileContent"></div>
+    </section>
+  </aside>
+
+  <div class="modal" id="submitModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+      <button class="drawer-close" id="closeModal" aria-label="Close submission form">×</button>
+      <span class="eyebrow dark">PLAYER CONTRIBUTION</span>
+      <h2 id="submitTitle">Submit match statistics</h2>
+      <p class="modal-intro">Share match information when official league data is unavailable. A reviewer will verify it before publication.</p>
+      <form id="submissionForm">
+        <div class="form-grid">
+          <label>Player name
+            <input name="player" required list="playerNames" placeholder="Start typing a name">
+          </label>
+          <label>Opponent
+            <input name="opponent" required placeholder="e.g. Al Ahly">
+          </label>
+          <label>Match date
+            <input name="date" type="date" required>
+          </label>
+          <label>Competition
+            <input name="competition" required placeholder="League or tournament">
+          </label>
+          <label>Goals
+            <input name="goals" type="number" min="0" value="0" required>
+          </label>
+          <label>Assists
+            <input name="assists" type="number" min="0" value="0" required>
+          </label>
+        </div>
+        <label>Supporting evidence
+          <input name="evidence" type="url" required placeholder="https://match-report.example.com">
+        </label>
+        <datalist id="playerNames"></datalist>
+        <button type="submit" class="primary-button wide">Submit for review</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-check">✓</span>
+    <div><strong>Submission received</strong><small>It is now awaiting data reviewer approval.</small></div>
+  </div>
+
+  <script type="module" src="web_ui/app.js"></script>
+</body>
+</html>
